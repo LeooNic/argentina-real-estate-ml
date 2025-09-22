@@ -94,6 +94,7 @@ python run_apps.py
 ├── 📁 data/                # Dataset storage
 ├── 📁 docs/                # Documentation and reports
 ├── 📁 tests/               # Unit and integration tests
+├── 📁 images/              # Screenshots and visualizations for README
 └── 📁 static/              # Generated plots and visualizations
 ```
 
@@ -144,7 +145,15 @@ python run_apps.py
 
 ## 🔍 Model Interpretability
 
-### 📊 SHAP Analysis
+### 📊 Feature Importance Analysis
+![Feature Importance Comparison](images/feature_importance.png)
+*Model-based vs Permutation importance validation showing price_per_room as the dominant predictor*
+
+### 📈 Residual Analysis
+![Residual Analysis](images/residual_analysis.png)
+*Comprehensive residual analysis confirming model reliability and normal error distribution*
+
+### 🧠 SHAP Analysis
 - **Complete interpretability** with SHAP values for every prediction
 - **Feature importance validation** using permutation importance
 - **Business insights** extracted from model explanations

@@ -162,3 +162,7 @@ wheels/
 
 # Large files marker
 # Note: Large datasets are documented in docs/PROGRESS.md
+
+# Private documentation files
+docs/proyecto_03_inmobiliario.md
+docs/PROGRESS.md

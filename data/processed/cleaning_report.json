@@ -1,0 +1,159 @@
+{
+  "pipeline_info": {
+    "execution_date": "2025-09-21T19:29:51.609100",
+    "input_file": "C:\\Users\\leone\\OneDrive\\Desktop\\Programacion\\Leo\\Proyecto3\\data\\raw\\properties_argentina.csv",
+    "output_file": "C:\\Users\\leone\\OneDrive\\Desktop\\Programacion\\Leo\\Proyecto3\\data\\processed\\clean.parquet",
+    "config_file": "C:\\Users\\leone\\OneDrive\\Desktop\\Programacion\\Leo\\Proyecto3\\config\\feature_config.yaml"
+  },
+  "data_summary": {
+    "initial": {
+      "rows": 992192,
+      "columns": 25,
+      "memory_mb": 1039.8879566192627
+    },
+    "final": {
+      "rows": 134804,
+      "columns": 29,
+      "memory_mb": 198.77606296539307
+    },
+    "file_sizes": {
+      "input_mb": 862.4838943481445,
+      "output_mb": 67.70226669311523,
+      "compression_ratio": 0.07849684746204315
+    }
+  },
+  "cleaning_details": {
+    "initial_rows": 992192,
+    "steps": {
+      "empty_rows_removed": 0,
+      "missing_critical_removed": 191349,
+      "currency_filtered": 4534,
+      "property_type_cleaned": 0,
+      "operation_type_cleaned": 0,
+      "invalid_coordinates_removed": 7,
+      "surface_data_cleaned": 430589,
+      "duplicates_removed": 93224,
+      "outliers_removed": 44901,
+      "final_filters_applied": 3147
+    },
+    "final_rows": 134804,
+    "removed_rows": 857388,
+    "removal_rate": 86.41351673869573
+  },
+  "data_quality": {
+    "final_missing_values": {
+      "id": 0,
+      "ad_type": 0,
+      "start_date": 0,
+      "end_date": 0,
+      "created_on": 0,
+      "lat": 0,
+      "lon": 0,
+      "l1": 0,
+      "l2": 0,
+      "l3": 3583,
+      "l4": 93114,
+      "l5": 134804,
+      "l6": 134804,
+      "rooms": 24558,
+      "bedrooms": 56376,
+      "bathrooms": 11485,
+      "surface_total": 0,
+      "surface_covered": 9533,
+      "currency": 0,
+      "price_period": 77119,
+      "title": 0,
+      "description": 2,
+      "property_type": 0,
+      "operation_type": 0,
+      "price": 0,
+      "price_usd": 0,
+      "price_per_m2": 0,
+      "surface_ratio": 9533,
+      "rooms_per_bath": 28207
+    },
+    "final_data_types": {
+      "id": "int64",
+      "ad_type": "category",
+      "start_date": "datetime64[ns]",
+      "end_date": "object",
+      "created_on": "datetime64[ns]",
+      "lat": "float64",
+      "lon": "float64",
+      "l1": "category",
+      "l2": "category",
+      "l3": "category",
+      "l4": "category",
+      "l5": "float64",
+      "l6": "float64",
+      "rooms": "float64",
+      "bedrooms": "float64",
+      "bathrooms": "float64",
+      "surface_total": "float64",
+      "surface_covered": "float64",
+      "currency": "object",
+      "price_period": "category",
+      "title": "string",
+      "description": "string",
+      "property_type": "object",
+      "operation_type": "object",
+      "price": "float64",
+      "price_usd": "float64",
+      "price_per_m2": "float64",
+      "surface_ratio": "float64",
+      "rooms_per_bath": "float64"
+    }
+  },
+  "column_statistics": {
+    "price_usd": {
+      "count": 134804,
+      "mean": 162798.33833595444,
+      "median": 135000.0,
+      "std": 98888.24321404977,
+      "min": 10000.0,
+      "max": 462312.0,
+      "q25": 87000.0,
+      "q75": 219461.0
+    },
+    "surface_total": {
+      "count": 134804,
+      "mean": 119.89701344173763,
+      "median": 78.0,
+      "std": 104.82275190098488,
+      "min": 20.0,
+      "max": 550.0,
+      "q25": 50.0,
+      "q75": 150.0
+    },
+    "price_per_m2": {
+      "count": 134804,
+      "mean": 1851.2999878644723,
+      "median": 1769.2307692307693,
+      "std": 1029.8135623835758,
+      "min": 100.40160642570281,
+      "max": 20000.0,
+      "q25": 1106.3829787234042,
+      "q75": 2500.0
+    },
+    "property_type": {
+      "count": 134804,
+      "unique": 6,
+      "value_counts": {
+        "apartment": 85416,
+        "house": 32465,
+        "PH": 9546,
+        "land": 3529,
+        "office": 3294,
+        "commercial": 554
+      }
+    },
+    "operation_type": {
+      "count": 134804,
+      "unique": 2,
+      "value_counts": {
+        "sale": 134482,
+        "rent": 322
+      }
+    }
+  }
+}

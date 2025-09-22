@@ -1,0 +1,46 @@
+# ==================================================================
+# Real Estate Price Prediction - Production Dependencies
+# Author: Leonel Nicotra <leonelnicotra97@gmail.com>
+# ==================================================================
+
+# Core Data Science Stack
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+scipy>=1.10.0
+
+# Visualization and Plotting
+matplotlib>=3.7.0
+plotly>=5.17.0
+seaborn>=0.12.0
+
+# Geospatial Analysis
+geopandas>=0.14.0
+geopy>=2.3.0
+osmnx>=1.6.0
+shapely>=2.0.0
+
+# Machine Learning Enhancement
+optuna>=3.4.0
+shap>=0.42.0
+joblib>=1.3.0
+
+# Web Framework and API
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+streamlit>=1.25.0
+pydantic>=2.0.0
+
+# Data Processing and Storage
+pyarrow>=12.0.0
+PyYAML>=6.0
+
+# Utilities and Development
+tqdm>=4.66.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+
+# Optional: Enhanced development experience
+# black>=23.0.0          # Code formatting
+# pytest>=7.4.0          # Testing framework
+# jupyter>=1.0.0         # Notebook support

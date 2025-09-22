@@ -1,0 +1,164 @@
+# ==================================================================
+# Real Estate Price Prediction - Professional .gitignore
+# Author: Leonel Nicotra <leonelnicotra97@gmail.com>
+# ==================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+conda-env/
+Pipfile.lock
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.spyderproject
+.spyproject
+.ropeproject
+*.sage.py
+
+# OS specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+profile_default/
+ipython_config.py
+
+# Data files (large datasets excluded)
+data/raw/*.csv
+data/raw/*.xlsx
+data/raw/*.json
+data/processed/*.parquet
+data/processed/*.csv
+data/external/*.json
+data/external/*.db
+data/external/*.sqlite3
+
+# Model artifacts and ML outputs
+models/trained_models/*.pkl
+models/trained_models/*.joblib
+models/model_artifacts/*.pkl
+models/model_artifacts/*.joblib
+models/optuna_studies/*.db
+*.pkl
+*.joblib
+
+# Logs and monitoring
+logs/*.log
+logs/*.txt
+*.log
+mlruns/
+mlflow.db
+.mlflow/
+
+# Cache files
+.cache/
+.pytest_cache/
+*.cache
+__pycache__/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+config/secrets.yaml
+config/api_keys.yaml
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*~
+
+# Machine Learning specific
+optuna_studies/
+wandb/
+tensorboard_logs/
+.tensorboard/
+
+# FastAPI/Streamlit specific
+.streamlit/
+.fastapi/
+
+# Documentation builds
+docs/_build/
+site/
+
+# Testing
+.coverage
+.pytest_cache/
+test-results/
+coverage.xml
+*.cover
+.hypothesis/
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.whl
+
+# Database files
+*.sqlite3
+*.db
+
+# Large files marker
+# Note: Large datasets are documented in docs/PROGRESS.md

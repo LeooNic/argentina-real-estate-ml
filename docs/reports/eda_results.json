@@ -1,0 +1,152 @@
+{
+  "analysis_date": "2025-09-21T22:24:24.744270",
+  "dataset_path": "..\\data\\processed\\features.parquet",
+  "insights": {
+    "dataset_overview": {
+      "total_records": 134804,
+      "total_features": 53,
+      "numeric_features": 33,
+      "memory_usage_mb": 230.2527961730957
+    },
+    "data_quality": {
+      "missing_data_columns": 22,
+      "duplicate_records": "0",
+      "coordinate_issues": "326",
+      "price_outliers": "3151"
+    },
+    "price_analysis": {
+      "mean_price_usd": 162798.33833595444,
+      "median_price_usd": 135000.0,
+      "price_range_usd": [
+        10000.0,
+        462312.0
+      ],
+      "mean_price_per_m2": 1851.2999878644723,
+      "median_price_per_m2": 1769.2307692307693
+    },
+    "geographic_distribution": {
+      "unique_regions": 4,
+      "top_region": "Buenos Aires",
+      "top_region_percentage": 72.10542713866057
+    },
+    "temporal_patterns": {
+      "year_range": [
+        "2019",
+        "2020"
+      ],
+      "peak_month": "7",
+      "seasonal_variation": 3.7651301900070373
+    },
+    "top_features": {
+      "most_correlated_with_price": "bathrooms",
+      "highest_correlation": 0.5761880978163367,
+      "recommended_count": 8
+    }
+  },
+  "recommendations": {
+    "data_preprocessing": [
+      "Considerar transformación logarítmica para price_usd debido a distribución sesgada",
+      "Evaluar normalización de features numéricas para algoritmos sensibles a escala",
+      "Tratar outliers extremos que podrían afectar el entrenamiento",
+      "Validar y corregir coordenadas inválidas antes del modeling"
+    ],
+    "feature_engineering": [
+      "Priorizar features con alta correlación y completeness",
+      "Considerar interacciones entre surface_total y location features",
+      "Evaluar features polinómicas para variables con relaciones no lineales",
+      "Crear features de densidad poblacional por región"
+    ],
+    "modeling_strategy": [
+      "Usar validación cruzada estratificada por región geográfica",
+      "Considerar modelos ensemble para capturar diferentes patrones",
+      "Evaluar modelos específicos por tipo de propiedad",
+      "Implementar regularización para manejar multicolinealidad"
+    ],
+    "evaluation_approach": [
+      "Usar MAPE como métrica principal según objetivo del proyecto",
+      "Evaluar performance por segmento (tipo, región, rango de precio)",
+      "Analizar residuales geográficamente para detectar sesgos",
+      "Validar estabilidad temporal del modelo"
+    ]
+  },
+  "top_features_for_modeling": [
+    {
+      "feature": "bathrooms",
+      "corr_price_usd": 0.5761880978163367,
+      "corr_price_per_m2": 0.15334261844435484,
+      "completeness_pct": 91.48022313877927
+    },
+    {
+      "feature": "surface_covered",
+      "corr_price_usd": 0.5574999389376469,
+      "corr_price_per_m2": 0.40357113497444863,
+      "completeness_pct": 92.9282513871992
+    },
+    {
+      "feature": "neighborhood_encoded",
+      "corr_price_usd": 0.47689509330760343,
+      "corr_price_per_m2": 0.43305956543479684,
+      "completeness_pct": 100.0
+    },
+    {
+      "feature": "surface_total",
+      "corr_price_usd": 0.3767426409504891,
+      "corr_price_per_m2": 0.5481111233997038,
+      "completeness_pct": 100.0
+    },
+    {
+      "feature": "bathroom_density",
+      "corr_price_usd": 0.2729982274591588,
+      "corr_price_per_m2": 0.4847712029852297,
+      "completeness_pct": 91.48022313877927
+    },
+    {
+      "feature": "property_type_house",
+      "corr_price_usd": 0.1960669241593976,
+      "corr_price_per_m2": 0.44606357824299475,
+      "completeness_pct": 100.0
+    },
+    {
+      "feature": "property_type_apartment",
+      "corr_price_usd": 0.16259411554870326,
+      "corr_price_per_m2": 0.5056388899750025,
+      "completeness_pct": 100.0
+    },
+    {
+      "feature": "lon",
+      "corr_price_usd": 0.12690766452806318,
+      "corr_price_per_m2": 0.23720364509429484,
+      "completeness_pct": 99.75816741342986
+    }
+  ],
+  "outlier_summary": {
+    "price_usd": {
+      "count": "3151",
+      "percentage": 2.3374677309278655
+    },
+    "price_per_m2": {
+      "count": "1433",
+      "percentage": 1.0630248360582772
+    },
+    "surface_total": {
+      "count": "10065",
+      "percentage": 7.466395655915255
+    },
+    "surface_covered": {
+      "count": "7530",
+      "percentage": 5.585887659119908
+    },
+    "rooms": {
+      "count": "1154",
+      "percentage": 0.8560576837482567
+    },
+    "bedrooms": {
+      "count": "205",
+      "percentage": 0.15207263879410107
+    },
+    "bathrooms": {
+      "count": "2817",
+      "percentage": 2.089700602356013
+    }
+  }
+}

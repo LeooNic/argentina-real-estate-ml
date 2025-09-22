@@ -1,0 +1,118 @@
+# Model Training Configuration
+# Configuration file for model training, hyperparameters, and evaluation
+
+# Cross-validation strategy
+cross_validation:
+  method: "GroupKFold"  # "GroupKFold", "TimeSeriesSplit", "StratifiedKFold"
+  n_splits: 5
+  group_column: "city"  # Column to group by for GroupKFold
+  test_size: 0.2  # Size of test set
+  validation_size: 0.2  # Size of validation set
+  random_state: 42
+
+# Evaluation metrics
+metrics:
+  primary: "mape"  # Primary metric for model selection
+  track: ["rmse", "mae", "mape", "r2"]  # All metrics to track
+  mape_target: 15.0  # Target MAPE percentage for success criteria
+
+# Model algorithms configuration
+models:
+  linear_regression:
+    enabled: true
+    regularization: ["ridge", "lasso", "elastic_net"]
+    hyperparameters:
+      alpha: [0.1, 1.0, 10.0, 100.0]
+      l1_ratio: [0.1, 0.5, 0.7, 0.9]  # For elastic net
+
+  random_forest:
+    enabled: true
+    hyperparameters:
+      n_estimators: [100, 200, 300]
+      max_depth: [10, 20, 30, null]
+      min_samples_split: [2, 5, 10]
+      min_samples_leaf: [1, 2, 4]
+      max_features: ["auto", "sqrt", "log2"]
+
+  gradient_boosting:
+    enabled: true
+    hyperparameters:
+      n_estimators: [100, 200, 300]
+      learning_rate: [0.05, 0.1, 0.2]
+      max_depth: [3, 5, 7]
+      subsample: [0.8, 0.9, 1.0]
+
+  xgboost:
+    enabled: true
+    hyperparameters:
+      n_estimators: [100, 200, 300]
+      learning_rate: [0.05, 0.1, 0.2]
+      max_depth: [3, 5, 7]
+      subsample: [0.8, 0.9, 1.0]
+      colsample_bytree: [0.8, 0.9, 1.0]
+      reg_alpha: [0, 0.1, 1]
+      reg_lambda: [1, 1.5, 2]
+
+# Optuna hyperparameter optimization
+optuna:
+  n_trials: 100
+  timeout: 3600  # seconds
+  direction: "minimize"  # minimize MAPE
+  pruner: "MedianPruner"
+  sampler: "TPESampler"
+  study_name: "real_estate_optimization"
+  storage: "sqlite:///models/optuna_studies.db"
+
+# Ensemble configuration
+ensemble:
+  enabled: true
+  method: "voting"  # "voting", "stacking"
+  voting_weights: "uniform"  # "uniform", "performance_weighted"
+  top_n_models: 3  # Number of best models to include in ensemble
+
+# Model persistence
+persistence:
+  model_version: "v1"
+  artifacts_path: "models/model_artifacts"
+  trained_models_path: "models/trained_models"
+  save_format: "joblib"  # "joblib", "pickle"
+
+# Feature importance and explainability
+explainability:
+  feature_importance_method: "permutation"  # "permutation", "shap", "coefficients"
+  shap_enabled: true
+  shap_sample_size: 1000  # Number of samples for SHAP explanation
+  plot_top_features: 20
+
+# Early stopping (for applicable models)
+early_stopping:
+  enabled: true
+  patience: 50
+  validation_fraction: 0.1
+  tol: 0.001
+
+# Logging and monitoring
+logging:
+  level: "INFO"  # "DEBUG", "INFO", "WARNING", "ERROR"
+  log_file: "logs/training.log"
+  track_experiments: true
+
+# Training resource limits
+resources:
+  max_memory_gb: 8
+  n_jobs: -1  # Use all available cores
+  random_state: 42
+
+# Model validation
+validation:
+  residual_analysis: true
+  learning_curves: true
+  validation_curves: true
+  feature_importance_plots: true
+
+# Production deployment settings
+deployment:
+  model_format: "joblib"
+  feature_columns_file: "feature_columns.pkl"
+  preprocessor_file: "preprocessor.pkl"
+  target_latency_ms: 100  # Target prediction latency

@@ -1,0 +1,104 @@
+# Feature Engineering Configuration
+# Configuration file for controlling feature generation and selection
+
+# Target configuration
+target:
+  column: "price_usd"  # Target variable for prediction
+  alternative: "price_per_m2"  # Alternative target if heterogeneity is high
+
+# Data filtering and cleaning
+data_filters:
+  min_price_usd: 10000  # Minimum price in USD to filter outliers
+  max_price_usd: 5000000  # Maximum price in USD to filter outliers
+  min_surface_total: 20  # Minimum surface in m2
+  max_surface_total: 2000  # Maximum surface in m2
+
+# Currency settings
+currency:
+  target_currency: "USD"
+  exchange_rate_source: "manual"  # manual, api, historical
+  default_ars_to_usd: 0.001  # Fallback rate if needed
+
+# Property type vocabulary
+property_types:
+  allowed: ["apartment", "house", "PH", "office", "commercial", "land"]
+  default: "apartment"
+
+# Operation type vocabulary
+operation_types:
+  allowed: ["sale", "rent"]
+  default: "sale"
+
+# Feature generation flags
+feature_generation:
+  # Basic derived features
+  price_per_m2: true
+  rooms_per_bath: true
+  surface_ratio: true  # surface_covered / surface_total
+
+  # Temporal features
+  publish_month: true
+  publish_year: true
+  seasonality_encoding: true  # sine/cosine for month
+
+  # Geospatial features (OSM/OSMnx)
+  geospatial_features: true
+  distance_features: true
+  density_features: true
+
+  # Location encoding
+  neighborhood_encoding: true
+  encoding_method: "target"  # "onehot", "target", "binary"
+
+# Distance-based features (in meters)
+distance_features:
+  subway_stations: true
+  train_stations: true
+  hospitals: true
+  parks: true
+  schools: true
+  max_distance: 5000  # Maximum distance to consider (meters)
+
+# Density features (POI count within radius)
+density_features:
+  radius_500m: true
+  radius_1000m: true
+  poi_types:
+    - "parks"
+    - "schools"
+    - "hospitals"
+    - "restaurants"
+    - "banks"
+
+# Feature selection
+feature_selection:
+  method: "permutation_importance"  # "correlation", "permutation_importance", "rfe"
+  max_features: 50  # Maximum number of features to keep
+  min_importance_threshold: 0.001
+
+# Preprocessing
+preprocessing:
+  numerical_scaler: "standard"  # "standard", "minmax", "robust"
+  categorical_encoder: "target"  # "onehot", "target", "binary"
+  handle_missing: "median"  # "median", "mean", "mode", "drop"
+
+# OSM/Geocoding settings
+geocoding:
+  provider: "nominatim"  # "nominatim", "opencage"
+  rate_limit: 1  # requests per second
+  cache_enabled: true
+  cache_file: "data/external/geocoding_cache.json"
+
+# OSM data sources
+osm_data:
+  amenities:
+    hospitals: ["hospital", "clinic"]
+    schools: ["school", "university", "college"]
+    parks: ["park", "garden", "nature_reserve"]
+    restaurants: ["restaurant", "cafe", "fast_food"]
+    banks: ["bank", "atm"]
+
+  transportation:
+    subway: ["subway", "metro"]
+    train: ["train_station", "railway_station"]
+    bus: ["bus_station", "bus_stop"]
